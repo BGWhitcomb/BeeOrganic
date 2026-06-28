@@ -1,26 +1,39 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@theme {
+  /* Brand palette: white + light tans, black text, yellow accent */
+  --color-white: #ffffff;
+  --color-sand: #f5efe6;
+  --color-linen: #ede8df;
+  --color-black: #111111;
+  --color-charcoal: #3a3a3a;
+  --color-honey: #f2c94c;
+  --color-gold: #d4a017;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  /* Semantic aliases */
+  --color-background: var(--color-white);
+  --color-surface: var(--color-sand);
+  --color-border: var(--color-linen);
+  --color-text: var(--color-black);
+  --color-text-muted: var(--color-charcoal);
+  --color-accent: var(--color-honey);
+  --color-accent-hover: var(--color-gold);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  /* Typography */
+  --font-heading: var(--font-playfair);
+  --font-body: var(--font-dm-sans);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-body), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading), Georgia, serif;
 }
